@@ -1,0 +1,8 @@
+# Throwaway test for the Nuttis secrets sync. Fake values only; safe to delete.
+services:
+  probe:
+    image: alpine:3.20
+    environment:
+      TEST_SECRET: ${TEST_SECRET}
+      CODE_VERSION: v1
+    command: ["sh", "-c", "while true; do echo \"TEST_SECRET length=$${#TEST_SECRET} code=$$CODE_VERSION\"; sleep 20; done"]
